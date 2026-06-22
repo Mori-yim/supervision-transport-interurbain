@@ -1,0 +1,35 @@
+# ============================================================================
+# Fichier : .htaccess
+# Role    : Configuration du serveur Apache pour TADPELE CAM
+#           - Protection des dossiers sensibles
+#           - En-tetes de securite HTTP
+#           - Desactivation de l'affichage du contenu des dossiers
+# ============================================================================
+
+# Empeche l'affichage de la liste des fichiers si index.php est absent
+Options -Indexes
+
+# Interdit l'acces direct aux dossiers techniques depuis le navigateur :
+# personne ne doit pouvoir consulter config/, models/ ou controllers/
+# autrement qu'au travers de index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|models|controllers|sql)/ - [F,L]
+</IfModule>
+
+# En-tetes de securite HTTP recommandes
+<IfModule mod_headers.c>
+    # Empeche le navigateur d'interpreter un fichier comme un autre type MIME
+    Header set X-Content-Type-Options "nosniff"
+
+    # Empeche l'affichage du site dans une iframe externe (anti-clickjacking)
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Active la protection XSS native des navigateurs plus anciens
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Interdiction d'acceder directement au fichier SQL d'installation
+<FilesMatch "\.(sql|md)$">
+    Require all denied
+</FilesMatch>

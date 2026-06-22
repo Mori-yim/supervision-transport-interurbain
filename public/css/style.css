@@ -1,0 +1,1106 @@
+/* ============================================================================
+   TADPELE CAM - Feuille de style principale
+   Direction artistique : univers industriel du transport lourd camerounais
+   (bascule, route, acier, latérite). Palette bleu-nuit + orange-route,
+   typographie technique Space Grotesk pour les chiffres, Inter pour le texte.
+   ============================================================================ */
+
+/* --- Import des polices Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============================================================================
+   1. VARIABLES CSS (DESIGN TOKENS)
+   On centralise toutes les couleurs et mesures ici : si on doit ajuster
+   l'identite visuelle plus tard, on ne modifie qu'un seul endroit.
+   ============================================================================ */
+:root {
+    /* -- Couleurs de fond -- */
+    --bleu-nuit: #0F1B2A;          /* Fond de la sidebar et des en-tetes sombres */
+    --bleu-panneau: #16263B;       /* Cartes sur fond sombre */
+    --bleu-panneau-clair: #1E3350; /* Survol / elements actifs sur fond sombre */
+    --fond-clair: #F5F3EE;          /* Fond general de l'espace de travail */
+    --carte-blanche: #FFFFFF;       /* Fond des cartes sur fond clair */
+
+    /* -- Couleur signature : orange route/laterite -- */
+    --orange-route: #E8893A;
+    --orange-route-fonce: #C96F26;
+    --orange-route-clair: #FBE4CC;
+
+    /* -- Couleurs fonctionnelles -- */
+    --vert-securite: #1F9D77;
+    --vert-securite-fond: #DEF5EC;
+    --jaune-bascule: #E8B92E;
+    --jaune-bascule-fond: #FBF1D3;
+    --rouge-alerte: #D6483B;
+    --rouge-alerte-fond: #FBE2DF;
+
+    /* -- Textes -- */
+    --texte-principal: #1A2433;
+    --texte-secondaire: #5C6B7A;
+    --texte-clair: #F5F3EE;
+    --texte-clair-attenue: #A9B7C6;
+
+    /* -- Bordures -- */
+    --bordure-claire: #E2DED3;
+    --bordure-sombre: #28394F;
+
+    /* -- Typographie -- */
+    --police-titres: 'Space Grotesk', sans-serif;
+    --police-texte: 'Inter', sans-serif;
+
+    /* -- Rayons et ombres -- */
+    --rayon-carte: 14px;
+    --rayon-bouton: 10px;
+    --ombre-douce: 0 4px 16px rgba(15, 27, 42, 0.08);
+    --ombre-moyenne: 0 8px 28px rgba(15, 27, 42, 0.14);
+    --largeur-sidebar: 268px;
+}
+
+/* ============================================================================
+   2. RESET ET BASE
+   On remet a zero les styles par defaut du navigateur pour un controle total
+   ============================================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding/bordure inclus dans la largeur, plus previsible */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--police-texte);
+    background-color: var(--fond-clair);
+    color: var(--texte-principal);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* lissage des polices sur Mac/Chrome */
+}
+
+/* Respect de la preference utilisateur "reduire les animations" (accessibilite) */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--police-titres);
+    font-weight: 600;
+    color: var(--texte-principal);
+    line-height: 1.2;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Focus clavier toujours visible : indispensable pour l'accessibilite */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--orange-route);
+    outline-offset: 2px;
+}
+
+/* ============================================================================
+   3. PAGE DE CONNEXION
+   Mise en scene type "poste de controle" : a gauche le formulaire, a droite
+   une illustration du terrain (camion, bascule) avec overlay degrade.
+   ============================================================================ */
+.page-connexion {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 480px 1fr;
+}
+
+@media (max-width: 900px) {
+    .page-connexion {
+        grid-template-columns: 1fr;
+    }
+    .connexion-illustration {
+        display: none; /* On masque le panneau visuel sur mobile pour gagner de la place */
+    }
+}
+
+.connexion-formulaire-zone {
+    background-color: var(--bleu-nuit);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 56px;
+    position: relative;
+}
+
+/* Petite ligne orange en haut de la zone de connexion : signature visuelle */
+.connexion-formulaire-zone::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--orange-route) 0%, var(--jaune-bascule) 100%);
+}
+
+.connexion-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.connexion-logo-icone {
+    width: 46px;
+    height: 46px;
+    background: var(--orange-route);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--police-titres);
+    font-weight: 700;
+    color: var(--bleu-nuit);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.connexion-logo-texte {
+    font-family: var(--police-titres);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--texte-clair);
+    letter-spacing: 0.5px;
+}
+
+.connexion-logo-texte span {
+    color: var(--orange-route);
+}
+
+.connexion-titre {
+    color: var(--texte-clair);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.connexion-sous-titre {
+    color: var(--texte-clair-attenue);
+    font-size: 15px;
+    margin-bottom: 36px;
+}
+
+.groupe-champ {
+    margin-bottom: 20px;
+}
+
+.groupe-champ label {
+    display: block;
+    color: var(--texte-clair-attenue);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+}
+
+.groupe-champ input {
+    width: 100%;
+    padding: 13px 16px;
+    background-color: var(--bleu-panneau);
+    border: 1.5px solid var(--bordure-sombre);
+    border-radius: var(--rayon-bouton);
+    color: var(--texte-clair);
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.groupe-champ input::placeholder {
+    color: #5C7088;
+}
+
+.groupe-champ input:focus {
+    border-color: var(--orange-route);
+    outline: none;
+}
+
+.bouton-principal {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--orange-route);
+    color: var(--bleu-nuit);
+    border: none;
+    border-radius: var(--rayon-bouton);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    margin-top: 8px;
+}
+
+.bouton-principal:hover {
+    background-color: var(--jaune-bascule);
+    transform: translateY(-1px);
+}
+
+.bouton-principal:active {
+    transform: translateY(0);
+}
+
+.message-erreur {
+    background-color: rgba(214, 72, 59, 0.15);
+    border: 1px solid var(--rouge-alerte);
+    color: #FF9A8F;
+    padding: 12px 16px;
+    border-radius: var(--rayon-bouton);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.connexion-comptes-demo {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--bordure-sombre);
+    font-size: 13px;
+    color: var(--texte-clair-attenue);
+}
+
+.connexion-comptes-demo strong {
+    color: var(--texte-clair);
+}
+
+/* -- Panneau d'illustration a droite --
+   Pas d'image photo externe : on recree une scene "route + horizon" en CSS
+   pur (degrades superposes + silhouette de route), ce qui garantit un
+   rendu fiable, rapide, et sans dependance a un fichier image manquant. */
+.connexion-illustration {
+    position: relative;
+    background:
+        linear-gradient(180deg, rgba(15,27,42,0.35) 0%, rgba(15,27,42,0.92) 78%),
+        radial-gradient(ellipse at 30% 20%, rgba(232,137,58,0.35) 0%, transparent 55%),
+        linear-gradient(165deg, #1B3354 0%, #0F1B2A 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 56px;
+    overflow: hidden;
+}
+
+/* Silhouette de route qui s'eloigne vers l'horizon, en bas du panneau */
+.connexion-illustration::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 45%;
+    background: linear-gradient(0deg, rgba(15,27,42,0.97) 0%, rgba(20,34,52,0.5) 100%);
+    clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+}
+
+.connexion-illustration-contenu {
+    color: var(--texte-clair);
+    max-width: 460px;
+}
+
+.connexion-illustration-contenu h2 {
+    font-size: 32px;
+    color: var(--texte-clair);
+    margin-bottom: 12px;
+}
+
+.connexion-illustration-contenu p {
+    color: var(--texte-clair-attenue);
+    font-size: 15px;
+}
+
+.badge-stat-flottante {
+    position: absolute;
+    background: var(--carte-blanche);
+    border-radius: var(--rayon-carte);
+    padding: 16px 20px;
+    box-shadow: var(--ombre-moyenne);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge-stat-flottante:nth-of-type(1) { top: 64px; right: 64px; }
+.badge-stat-flottante:nth-of-type(2) { top: 150px; right: 110px; }
+
+.badge-stat-flottante .chiffre {
+    font-family: var(--police-titres);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--orange-route-fonce);
+}
+
+.badge-stat-flottante .libelle {
+    font-size: 12px;
+    color: var(--texte-secondaire);
+}
+
+/* ============================================================================
+   4. STRUCTURE GENERALE DE L'APPLICATION (apres connexion)
+   Sidebar fixe a gauche + zone de contenu scrollable a droite
+   ============================================================================ */
+.application-conteneur {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* -- Barre laterale de navigation -- */
+.sidebar {
+    width: var(--largeur-sidebar);
+    background-color: var(--bleu-nuit);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-entete {
+    padding: 26px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--bordure-sombre);
+}
+
+.sidebar-nav {
+    padding: 20px 14px;
+    flex: 1;
+}
+
+.sidebar-section-titre {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #51637A;
+    font-weight: 700;
+    padding: 16px 12px 8px;
+}
+
+.sidebar-lien {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: var(--rayon-bouton);
+    color: var(--texte-clair-attenue);
+    font-size: 14.5px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    position: relative;
+}
+
+.sidebar-lien:hover {
+    background-color: var(--bleu-panneau-clair);
+    color: var(--texte-clair);
+}
+
+.sidebar-lien.actif {
+    background-color: var(--orange-route);
+    color: var(--bleu-nuit);
+    font-weight: 700;
+}
+
+.sidebar-lien .icone-svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.sidebar-lien .badge-notif {
+    margin-left: auto;
+    background-color: var(--rouge-alerte);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+}
+
+.sidebar-pied {
+    padding: 18px 24px;
+    border-top: 1px solid var(--bordure-sombre);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-utilisateur {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--orange-route);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--police-titres);
+    font-weight: 700;
+    color: var(--bleu-nuit);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-pied-infos {
+    flex: 1;
+    min-width: 0; /* permet au text-overflow de fonctionner dans une flexbox */
+}
+
+.sidebar-pied-nom {
+    color: var(--texte-clair);
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-pied-role {
+    color: var(--texte-clair-attenue);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.lien-deconnexion {
+    color: #6E8099;
+    transition: color 0.15s ease;
+}
+.lien-deconnexion:hover {
+    color: var(--rouge-alerte);
+}
+
+/* -- Zone de contenu principale -- */
+.contenu-principal {
+    flex: 1;
+    min-width: 0;
+}
+
+.barre-superieure {
+    background-color: var(--carte-blanche);
+    border-bottom: 1px solid var(--bordure-claire);
+    padding: 20px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.barre-superieure h1 {
+    font-size: 22px;
+}
+
+.barre-superieure .fil-ariane {
+    font-size: 13px;
+    color: var(--texte-secondaire);
+    margin-top: 2px;
+}
+
+.zone-page {
+    padding: 32px 36px 60px;
+}
+
+/* ============================================================================
+   5. COMPOSANTS REUTILISABLES
+   ============================================================================ */
+
+/* -- Grille de cartes statistiques (tableau de bord) -- */
+.grille-statistiques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.carte-statistique {
+    background-color: var(--carte-blanche);
+    border-radius: var(--rayon-carte);
+    padding: 22px 24px;
+    box-shadow: var(--ombre-douce);
+    border-left: 4px solid var(--orange-route);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.carte-statistique:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ombre-moyenne);
+}
+
+.carte-statistique.variante-vert { border-left-color: var(--vert-securite); }
+.carte-statistique.variante-jaune { border-left-color: var(--jaune-bascule); }
+.carte-statistique.variante-rouge { border-left-color: var(--rouge-alerte); }
+
+.carte-statistique-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.carte-statistique-icone {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: var(--orange-route-clair);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.carte-statistique-icone svg { width: 22px; height: 22px; color: var(--orange-route-fonce); }
+
+.carte-statistique.variante-vert .carte-statistique-icone { background-color: var(--vert-securite-fond); }
+.carte-statistique.variante-vert .carte-statistique-icone svg { color: var(--vert-securite); }
+.carte-statistique.variante-jaune .carte-statistique-icone { background-color: var(--jaune-bascule-fond); }
+.carte-statistique.variante-jaune .carte-statistique-icone svg { color: var(--orange-route-fonce); }
+.carte-statistique.variante-rouge .carte-statistique-icone { background-color: var(--rouge-alerte-fond); }
+.carte-statistique.variante-rouge .carte-statistique-icone svg { color: var(--rouge-alerte); }
+
+.carte-statistique-valeur {
+    font-family: var(--police-titres);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.carte-statistique-libelle {
+    color: var(--texte-secondaire);
+    font-size: 13.5px;
+    margin-top: 2px;
+}
+
+/* -- Bandeau d'en-tete de page (avec image de fond) -- */
+.bandeau-page {
+    border-radius: var(--rayon-carte);
+    padding: 36px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bleu-nuit);
+    background-size: cover;
+    background-position: center;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bandeau-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(15,27,42,0.92) 0%, rgba(15,27,42,0.55) 100%);
+}
+
+.bandeau-page-contenu {
+    position: relative;
+    z-index: 1;
+}
+
+.bandeau-page-eyebrow {
+    color: var(--orange-route);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.bandeau-page h1 {
+    color: var(--texte-clair);
+    font-size: 27px;
+}
+
+.bandeau-page p {
+    color: var(--texte-clair-attenue);
+    font-size: 14.5px;
+    margin-top: 6px;
+    max-width: 560px;
+}
+
+/* Variantes de degrade thematique selon la section visitee, pour eviter
+   un bandeau uniforme partout et donner un repere visuel par module */
+.bandeau-flotte { background: linear-gradient(120deg, #0F1B2A 0%, #1B3354 55%, #2A4A70 100%); }
+.bandeau-chauffeurs { background: linear-gradient(120deg, #0F1B2A 0%, #2E2A1B 130%); }
+.bandeau-mouvements { background: linear-gradient(120deg, #0F1B2A 0%, #3B2A18 130%); }
+.bandeau-cameras { background: linear-gradient(135deg, #0A1018 0%, #16263B 60%, #1E3350 100%); }
+.bandeau-carte { background: linear-gradient(120deg, #0F1B2A 0%, #15302A 130%); }
+.bandeau-rapports { background: linear-gradient(120deg, #0F1B2A 0%, #2A1B3A 130%); }
+.bandeau-sites { background: linear-gradient(120deg, #0F1B2A 0%, #1B3354 130%); }
+.bandeau-utilisateurs { background: linear-gradient(120deg, #0F1B2A 0%, #3A1B2E 130%); }
+
+/* -- Cartes "fiche de pesee" pour les camions (element signature) -- */
+.grille-camions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 22px;
+}
+
+.fiche-camion {
+    background-color: var(--carte-blanche);
+    border-radius: var(--rayon-carte);
+    overflow: hidden;
+    box-shadow: var(--ombre-douce);
+    border: 1px solid var(--bordure-claire);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fiche-camion:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-moyenne);
+}
+
+.fiche-camion-image {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pas de photo : on illustre chaque camion par un degrade + pictogramme
+   camion en SVG, colore selon le type de marchandise transportee */
+.fiche-camion-image.marchandise-ciment { background: linear-gradient(135deg, #5C6B7A 0%, #8A95A1 100%); }
+.fiche-camion-image.marchandise-carburant { background: linear-gradient(135deg, #1B3354 0%, #2A4A70 100%); }
+.fiche-camion-image.marchandise-materiaux { background: linear-gradient(135deg, #6B4A2A 0%, #966636 100%); }
+.fiche-camion-image.marchandise-mixte { background: linear-gradient(135deg, #16263B 0%, #E8893A 130%); }
+
+.fiche-camion-image svg {
+    width: 64px;
+    height: 64px;
+    color: rgba(255,255,255,0.92);
+    opacity: 0.9;
+}
+
+.fiche-camion-statut {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(4px);
+}
+
+.statut-disponible { background-color: rgba(31, 157, 119, 0.92); color: white; }
+.statut-en_route { background-color: rgba(232, 137, 58, 0.92); color: white; }
+.statut-en_chargement { background-color: rgba(232, 185, 46, 0.92); color: var(--bleu-nuit); }
+.statut-en_maintenance { background-color: rgba(92, 107, 122, 0.92); color: white; }
+.statut-hors_service { background-color: rgba(214, 72, 59, 0.92); color: white; }
+.statut-en_mission { background-color: rgba(232, 137, 58, 0.92); color: white; }
+.statut-disponible-chauffeur { background-color: rgba(31, 157, 119, 0.92); color: white; }
+.statut-repos { background-color: rgba(92, 107, 122, 0.92); color: white; }
+.statut-suspendu { background-color: rgba(214, 72, 59, 0.92); color: white; }
+
+.fiche-camion-corps {
+    padding: 18px 20px 20px;
+}
+
+/* Le "talon perfore" rappelle visuellement un bordereau de bascule */
+.fiche-camion-immat {
+    font-family: var(--police-titres);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fiche-camion-type {
+    color: var(--texte-secondaire);
+    font-size: 13px;
+    margin-top: 2px;
+    text-transform: capitalize;
+}
+
+.fiche-camion-ligne-pointillee {
+    border-top: 2px dashed var(--bordure-claire);
+    margin: 14px 0;
+}
+
+.fiche-camion-jauge-conteneur {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fiche-camion-jauge-label {
+    font-size: 12px;
+    color: var(--texte-secondaire);
+    width: 64px;
+    flex-shrink: 0;
+}
+
+.fiche-camion-jauge-fond {
+    flex: 1;
+    height: 7px;
+    background-color: var(--bordure-claire);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fiche-camion-jauge-remplissage {
+    height: 100%;
+    border-radius: 10px;
+    background-color: var(--vert-securite);
+}
+
+.fiche-camion-jauge-remplissage.niveau-bas { background-color: var(--rouge-alerte); }
+.fiche-camion-jauge-remplissage.niveau-moyen { background-color: var(--jaune-bascule); }
+
+.fiche-camion-jauge-valeur {
+    font-size: 12.5px;
+    font-weight: 700;
+    width: 40px;
+    text-align: right;
+}
+
+.fiche-camion-pied {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.lien-voir-detail {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange-route-fonce);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* -- Tableaux de donnees -- */
+.conteneur-tableau {
+    background-color: var(--carte-blanche);
+    border-radius: var(--rayon-carte);
+    box-shadow: var(--ombre-douce);
+    overflow: hidden;
+}
+
+table.tableau-donnees {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableau-donnees thead {
+    background-color: var(--fond-clair);
+}
+
+.tableau-donnees th {
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--texte-secondaire);
+    font-weight: 700;
+    border-bottom: 1px solid var(--bordure-claire);
+}
+
+.tableau-donnees td {
+    padding: 14px 18px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--bordure-claire);
+}
+
+.tableau-donnees tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+.tableau-donnees tbody tr:hover {
+    background-color: #FAF8F3;
+}
+
+.tableau-donnees tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.puce-mouvement {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.puce-entree { background-color: var(--vert-securite-fond); color: var(--vert-securite); }
+.puce-sortie { background-color: var(--orange-route-clair); color: var(--orange-route-fonce); }
+
+/* -- Badges/etiquettes de gravite pour les alertes -- */
+.etiquette-gravite {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.gravite-critique { background-color: var(--rouge-alerte-fond); color: var(--rouge-alerte); }
+.gravite-avertissement { background-color: var(--jaune-bascule-fond); color: var(--orange-route-fonce); }
+.gravite-info { background-color: #E4ECF5; color: #3B5C82; }
+
+/* -- Boutons generaux -- */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: var(--rayon-bouton);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s ease;
+}
+
+.bouton-orange {
+    background-color: var(--orange-route);
+    color: white;
+}
+.bouton-orange:hover { background-color: var(--orange-route-fonce); }
+
+.bouton-contour {
+    background-color: transparent;
+    border: 1.5px solid var(--bordure-claire);
+    color: var(--texte-principal);
+}
+.bouton-contour:hover { border-color: var(--orange-route); color: var(--orange-route-fonce); }
+
+/* -- Formulaires (pages d'ajout) -- */
+.carte-formulaire {
+    background-color: var(--carte-blanche);
+    border-radius: var(--rayon-carte);
+    box-shadow: var(--ombre-douce);
+    padding: 32px;
+    max-width: 760px;
+}
+
+.grille-formulaire {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grille-formulaire .pleine-largeur { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+    .grille-formulaire { grid-template-columns: 1fr; }
+}
+
+.champ-formulaire { margin-bottom: 18px; }
+
+.champ-formulaire label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texte-principal);
+    margin-bottom: 7px;
+}
+
+.champ-formulaire input,
+.champ-formulaire select,
+.champ-formulaire textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--bordure-claire);
+    border-radius: var(--rayon-bouton);
+    font-size: 14px;
+    background-color: var(--fond-clair);
+    transition: border-color 0.18s ease;
+}
+
+.champ-formulaire input:focus,
+.champ-formulaire select:focus,
+.champ-formulaire textarea:focus {
+    border-color: var(--orange-route);
+    outline: none;
+    background-color: white;
+}
+
+/* -- Galerie de cameras -- */
+.grille-cameras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.fiche-camera {
+    background-color: var(--bleu-nuit);
+    border-radius: var(--rayon-carte);
+    overflow: hidden;
+    box-shadow: var(--ombre-douce);
+}
+
+.fiche-camera-flux {
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* Mockup d'ecran de controle : degrade sombre + quadrillage subtil qui
+       evoque un flux video de surveillance, sans dependre d'une vraie photo */
+    background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(160deg, #1E3350 0%, #0A1018 100%);
+    background-size: 28px 28px, 28px 28px, cover;
+}
+
+.fiche-camera-flux.camera-hors-ligne {
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 14px),
+        linear-gradient(160deg, #2A2A2A 0%, #0A0A0A 100%);
+}
+
+.fiche-camera-flux::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(15,27,42,0.85) 0%, transparent 45%);
+}
+
+.fiche-camera-indicateur-direct {
+    position: absolute;
+    top: 12px; left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.55);
+    padding: 5px 10px;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.point-direct {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background-color: var(--rouge-alerte);
+    animation: pulsation-direct 1.6s infinite;
+}
+
+@keyframes pulsation-direct {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.fiche-camera-indicateur-direct span {
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.fiche-camera-legende {
+    position: absolute;
+    bottom: 12px; left: 16px; right: 16px;
+    z-index: 1;
+}
+
+.fiche-camera-legende h4 { color: white; font-size: 14.5px; }
+.fiche-camera-legende p { color: var(--texte-clair-attenue); font-size: 12px; }
+
+.fiche-camera-pied {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bleu-panneau);
+}
+
+.statut-camera {
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.statut-camera.en-ligne { color: #5BD8AE; }
+.statut-camera.hors-ligne { color: #FF9A8F; }
+
+/* -- Carte de geolocalisation -- */
+#carte-leaflet {
+    width: 100%;
+    height: 560px;
+    border-radius: var(--rayon-carte);
+    box-shadow: var(--ombre-douce);
+    z-index: 1;
+}
+
+.popup-camion-carte {
+    font-family: var(--police-texte);
+}
+.popup-camion-carte h4 {
+    font-family: var(--police-titres);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.popup-camion-carte p { font-size: 12.5px; color: var(--texte-secondaire); margin: 2px 0; }
+
+/* -- Etat vide -- */
+.etat-vide {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--texte-secondaire);
+}
+.etat-vide svg { width: 56px; height: 56px; color: var(--bordure-claire); margin: 0 auto 16px; }
+
+/* -- Animation d'entree douce pour les cartes au chargement -- */
+@keyframes apparition-douce {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.carte-statistique, .fiche-camion, .fiche-camera {
+    animation: apparition-douce 0.4s ease backwards;
+}
+.grille-statistiques .carte-statistique:nth-child(1) { animation-delay: 0.02s; }
+.grille-statistiques .carte-statistique:nth-child(2) { animation-delay: 0.08s; }
+.grille-statistiques .carte-statistique:nth-child(3) { animation-delay: 0.14s; }
+.grille-statistiques .carte-statistique:nth-child(4) { animation-delay: 0.20s; }
+
+/* ============================================================================
+   6. RESPONSIVE - ADAPTATION MOBILE
+   ============================================================================ */
+@media (max-width: 1024px) {
+    .sidebar { position: fixed; left: -268px; z-index: 100; transition: left 0.25s ease; }
+    .sidebar.ouverte { left: 0; }
+    .application-conteneur { flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+    .zone-page { padding: 20px 16px 40px; }
+    .barre-superieure { padding: 16px 20px; }
+    .bandeau-page { padding: 24px 22px; }
+}
